@@ -21,8 +21,16 @@ export default defineManifest(async (env) => ({
   version: `${major}.${minor}.${patch}.${label}`,
   // semver is OK in "version_name"
   version_name: version,
+  icons: {
+    "16": "public/images/icon-16.png",
+    "32": "public/images/icon-32.png",
+    "48": "public/images/icon-48.png",
+    "64": "public/images/icon-64.png",
+    "96": "public/images/icon-96.png",
+    "128": "public/images/icon-128.png"
+  },
   action: { "default_title": "Click to open panel" },
-  permissions: ["contextMenus", "activeTab", "scripting", "sidePanel"],
+  permissions: ["contextMenus", "clipboardWrite", "activeTab", "scripting", "sidePanel"],
   side_panel: {
     default_path: 'index.html'
   },

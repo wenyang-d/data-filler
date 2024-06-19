@@ -9,27 +9,27 @@ chrome.contextMenus.create({
 chrome.contextMenus.create({
     id: "injectPhoneNumber",
     parentId: "dataFiller",
-    title: "inject: phoneNumber",
+    title: "q:phoneNumber",
     contexts: ["editable"]
 });
 
 chrome.contextMenus.create({
-    id: "injectIdno(Man)",
+    id: "injectIdnoMan",
     parentId: "dataFiller",
-    title: "inject: idno(man)",
+    title: "w:idno(man)",
     contexts: ["editable"]
 });
 chrome.contextMenus.create({
-    id: "injectIdno(Woman)",
+    id: "injectIdnoWoman",
     parentId: "dataFiller",
-    title: "inject: idno(woman)",
+    title: "e:idno(woman)",
     contexts: ["editable"]
 });
 
 chrome.contextMenus.create({
   id: "injectName",
   parentId: "dataFiller",
-  title: "inject: name",
+  title: "r:name",
   contexts: ["editable"]
 });
 
@@ -41,16 +41,23 @@ async function getCurrentTabId() {
 	return tab?.id ?? -1;
 }
 
+// Allows users to open the side panel by clicking on the action toolbar icon
+chrome.sidePanel
+  .setPanelBehavior({ openPanelOnActionClick: true })
+  .catch((error) => console.error(error));
+
+
+
 chrome.contextMenus.onClicked.addListener(async (info) => {
   let curTabId = await getCurrentTabId();
   switch(info.menuItemId) {
     case 'injectPhoneNumber':
       chrome.tabs.sendMessage(curTabId, { action: "injectPhoneNumber"});
       break;
-    case 'injectIdno(Man)':
+    case 'injectIdnoMan':
       chrome.tabs.sendMessage(curTabId, { action: "injectIdnoMan"});
       break;
-    case 'injectIdno(Woman)':
+    case 'injectIdnoWoman':
       chrome.tabs.sendMessage(curTabId, { action: "injectIdnoWoman"});
       break;
     case 'injectName':

@@ -1,18 +1,26 @@
+import dayjs from 'dayjs'
+import _ from 'lodash-es';
 import { fakerZH_CN as faker } from '@faker-js/faker';
 import type { Sex } from './type';
 
-function generateRandomDate(): string {
-  const year = Math.floor(Math.random() * (2024 - 1900 + 1)) + 1900; // 年份从1900到2024
-  const month = Math.floor(Math.random() * 12) + 1; // 月份1到12
-  const day = Math.floor(Math.random() * 28) + 1; // 简化为1-28，不考虑每个月具体天数
+
+function generateRandomDate(ageMin=0, ageMax=0): string {
+  let age: number;
+  if ((ageMin == 0 && ageMax == 0) || ageMin > ageMax){
+    age = _.random(35, 80)
+  } else {
+    age = _.random(ageMin, ageMax);
+  }
+  const year = dayjs().year() - age;
+  const month = _.random(1, 12); // 月份1到12
+  const day = _.random(1, dayjs(`${year}-${month}`, 'YY-MM').endOf('month').date())
   return `${year}${month.toString().padStart(2, '0')}${day.toString().padStart(2, '0')}`; // YYYYMMDD
 }
 
 function generateAreaCode(): string {
   // 这里应该使用真实的行政区划代码列表，以下仅为示例
   const provinceCodes = ['110000','310000','440100','440300','120000','500000','330100','320100','420100','510100','610100','430100','370200','210200','330200','320500','350200','320200','360100','410100'];
-  const randomIndex = Math.floor(Math.random() * provinceCodes.length);
-  return provinceCodes[randomIndex];
+  return _.sample(provinceCodes) as string;
 }
 
 function generateSequenceCode(sex: Sex): string {

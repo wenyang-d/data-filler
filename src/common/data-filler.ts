@@ -17,6 +17,7 @@ class DataFiller {
     }
 
     public fillData(data: string): void {
+        navigator.clipboard.writeText(data)
         const element = this.clickedElement || document.activeElement
         if (!element) {
             this.setClickedElement(undefined)
