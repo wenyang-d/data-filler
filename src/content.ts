@@ -16,7 +16,7 @@ document.addEventListener("mousedown", (event) => {
   }
 });
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message) => {
     if (message.action === "injectPhoneNumber") {
       window.dataFiller && window.dataFiller.fillData(genData.getPhoneNum())
       return true

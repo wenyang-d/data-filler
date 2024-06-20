@@ -146,7 +146,6 @@ export interface IKeyboardShortcutsState {
 }
 
 export interface IAuthState {
-  user: FirebaseUser;
   claims: FirebaseCustomClaims;
 }
 
@@ -175,8 +174,6 @@ export type User = {
   stripeCustomerId: string;
   stripeSubscriptionId: string;
   claims: CustomClaims;
-  claimsUpdatedAt: firebase.firestore.FieldValue;
 };
 
-export type FirebaseUser = firebase.User | null;
 export type FirebaseCustomClaims = CustomClaims | null;

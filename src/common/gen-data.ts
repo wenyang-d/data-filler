@@ -2,6 +2,7 @@ import dayjs from 'dayjs'
 import _ from 'lodash-es';
 import { fakerZH_CN as faker } from '@faker-js/faker';
 import type { Sex } from './type';
+import regions from './area-code.json'
 
 
 function generateRandomDate(ageMin=0, ageMax=0): string {
@@ -19,7 +20,7 @@ function generateRandomDate(ageMin=0, ageMax=0): string {
 
 function generateAreaCode(): string {
   // 这里应该使用真实的行政区划代码列表，以下仅为示例
-  const provinceCodes = ['110000','310000','440100','440300','120000','500000','330100','320100','420100','510100','610100','430100','370200','210200','330200','320500','350200','320200','360100','410100'];
+  const provinceCodes: string[] = Object.keys(regions);
   return _.sample(provinceCodes) as string;
 }
 
