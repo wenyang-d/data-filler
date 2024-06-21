@@ -1,4 +1,17 @@
-:root {
+body {
+  height: 100vh;
+}
+
+#app {
+  /* display: flex;
+  flex-direction: column;
+  justify-content: center; */
+  /* margin: 0; */
+  height: 100%;
+}
+
+/* :root {
+
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -20,7 +33,7 @@
   --default-font-size: 100%;
   --default-font: inherit;
   --default-vertical-align: baseline;
-  /* 其他变量 */
+  
 }
 
 * {
@@ -64,4 +77,4 @@ body {
   button {
     background-color: #f9f9f9;
   }
-}
+} */

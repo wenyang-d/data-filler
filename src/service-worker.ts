@@ -3,34 +3,34 @@
 chrome.contextMenus.create({
     id: "dataFiller",
     title: "Data Filler",
-    contexts: ["editable"]
+    contexts: ["all"]
 });
 
 chrome.contextMenus.create({
     id: "injectPhoneNumber",
     parentId: "dataFiller",
     title: "q:phoneNumber",
-    contexts: ["editable"]
+    contexts: ["all"]
 });
 
 chrome.contextMenus.create({
     id: "injectIdnoMan",
     parentId: "dataFiller",
     title: "w:idno(man)",
-    contexts: ["editable"]
+    contexts: ["all"]
 });
 chrome.contextMenus.create({
     id: "injectIdnoWoman",
     parentId: "dataFiller",
     title: "e:idno(woman)",
-    contexts: ["editable"]
+    contexts: ["all"]
 });
 
 chrome.contextMenus.create({
   id: "injectName",
   parentId: "dataFiller",
   title: "r:name",
-  contexts: ["editable"]
+  contexts: ["all"]
 });
 
 async function getCurrentTabId() {
@@ -63,10 +63,20 @@ chrome.contextMenus.onClicked.addListener(async (info) => {
     case 'injectName':
       chrome.tabs.sendMessage(curTabId, { action: "injectName"});
       break;
+    case 'injectCustom1':
+      chrome.tabs.sendMessage(curTabId, { action: "injectCustom1"});
+      break;
+    case 'injectCustom2':
+      chrome.tabs.sendMessage(curTabId, { action: "injectCustom2"});
+      break;
+    case 'injectCustom3':
+      chrome.tabs.sendMessage(curTabId, { action: "injectCustom3"});
+      break;
   }
 
   if (info.menuItemId === "injectPhoneNumber") {
     chrome.tabs.sendMessage(curTabId, { action: "injectPhoneNumber"});
   }
+
 });
 

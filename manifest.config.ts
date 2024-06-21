@@ -30,7 +30,7 @@ export default defineManifest(async (env) => ({
     "128": "public/images/icon-128.png"
   },
   action: { "default_title": "Click to open panel" },
-  permissions: ["contextMenus", "clipboardWrite", "activeTab", "scripting", "sidePanel"],
+  permissions: ["storage", "contextMenus", "clipboardWrite", "activeTab", "scripting", "sidePanel"],
   side_panel: {
     default_path: 'index.html'
   },

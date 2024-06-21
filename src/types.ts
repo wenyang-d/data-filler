@@ -2,6 +2,12 @@
 
 type BrowserCommandName = "fill_this_form" | "fill_this_input" | "fill_all_inputs";
 
+export interface CustomData {
+  id?: string;
+  name: string;
+  data: string;
+}
+
 export interface IFakeFillerBrowserCommand {
   name: BrowserCommandName;
   shortcut: string;

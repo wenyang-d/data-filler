@@ -17,7 +17,16 @@ class DataFiller {
     }
 
     public fillData(data: string): void {
-        navigator.clipboard.writeText(data)
+        let isAutoCopy = true
+        chrome.storage.local.get('isAutoCopy', (result) => {
+            if (result.isAutoCopy) {
+                isAutoCopy = result.isAutoCopy
+                console.log(`result.isAutoCopy: ${result.isAutoCopy}`);
+            }
+        })
+        console.log(`isAutoCopy: ${isAutoCopy}`);
+        
+        if (isAutoCopy) { navigator.clipboard.writeText(data) }
         const element = this.clickedElement || document.activeElement
         if (!element) {
             this.setClickedElement(undefined)
