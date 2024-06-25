@@ -1,30 +1,25 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { CustomData } from '@/types';
+import type { CustomData, DataFillerSettings } from '@/types';
 
 const isAutoCopy = ref(true)
 const dataList = ref<CustomData[]>([
   { name: '', data: ''}, { name: '', data: ''}, { name: '', data: ''}
 ])
 
-chrome.storage.local.get(['customDataList', 'isAutoCopy'], (result) => {
-  if (result.customDataList) {
-    
-    if (Array.isArray(result.customDataList)) {
+chrome.storage.local.get(['dataFillerSettings'], (result) => {
+  if (result.dataFillerSettings) {
+    const dataFillerSettings = result.dataFillerSettings as DataFillerSettings
+    if (Array.isArray(dataFillerSettings.customDataList)) {
       dataList.value = result.customDataList
     } else {
-      dataList.value = Object.values(result.customDataList)
+      dataList.value = Object.values(dataFillerSettings.customDataList)
+    }
+    if (dataFillerSettings.isAutoCopy !== undefined) {
+      isAutoCopy.value = dataFillerSettings.isAutoCopy
     }
   }
-  if (result.isAutoCopy !== undefined) {
-    console.log(result.isAutoCopy);
-    isAutoCopy.value = result.isAutoCopy
-  }
 })
-
-function test() {
-  isAutoCopy.value = false
-}
 
 function reset() {
   console.log(isAutoCopy.value);
@@ -43,7 +38,7 @@ function reset() {
   dataList.value = [
     { name: '', data: ''}, { name: '', data: ''}, { name: '', data: ''}
   ]
-  chrome.storage.local.remove(['customDataList', 'isAutoCopy'])
+  chrome.storage.local.remove(['dataFillerSettings'])
 }
 
 function save() {
@@ -58,8 +53,10 @@ function save() {
     }
   }
   chrome.storage.local.set({
-    'customDataList': dataList.value,
-    'isAutoCopy': isAutoCopy.value
+    'dataFillerSettings': {
+      'customDataList': dataList.value,
+      'isAutoCopy': isAutoCopy.value
+    }
   })
 }
 

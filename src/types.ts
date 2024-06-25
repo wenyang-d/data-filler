@@ -8,6 +8,11 @@ export interface CustomData {
   data: string;
 }
 
+export interface DataFillerSettings {
+  customDataList: CustomData[];
+  isAutoCopy: boolean;
+}
+
 export interface IFakeFillerBrowserCommand {
   name: BrowserCommandName;
   shortcut: string;
