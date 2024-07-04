@@ -105,11 +105,11 @@ function save() {
   
     <div flex flex-justify-between items-start mb15px>
       <el-text style="margin-top: 5px; align-self: self-start">数据列表</el-text>
-      <el-input 
+      <el-input
         v-model="custdata.data"
         maxlength="200"
         style="width: 220px; display: inline; margin-right: 5px;"
-        :autosize="{ minRows: 2, maxRows: 10 }"
+        :autosize="{ minRows: 2, maxRows: 2 }"
         placeholder='输入以","或换行分隔的数据列表'
         show-word-limit
         type="textarea"

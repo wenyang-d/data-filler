@@ -1,5 +1,5 @@
 // background
-import { CustomData, DataFillerSettings } from "./types";
+
 
 chrome.contextMenus.create({
     id: "dataFiller",

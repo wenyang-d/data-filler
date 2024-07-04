@@ -50,7 +50,11 @@ function generateIdno(sex: Sex): string {
 
 
 const genDataTool = {
-  getPhoneNum: () => faker.helpers.fromRegExp('1[3456789][0-9]{9}'),
+  getPhoneNum: () => _.sample([
+    faker.helpers.fromRegExp('13[0-9]{9}'),
+    faker.helpers.fromRegExp('15[0|3|6|7|8|9][0-9]{8}'),
+    faker.helpers.fromRegExp('18[8|9][0-9]{8}')
+  ]),
   getIdno: (sex: Sex) => generateIdno(sex),
   getName: () => faker.person.fullName(),
   getRandomItem: (itemList: string[]) => _.sample(itemList) ?? ''
