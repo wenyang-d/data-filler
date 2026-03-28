@@ -22,15 +22,24 @@ export default defineManifest(async (env) => ({
   // semver is OK in "version_name"
   version_name: version,
   icons: {
-    "16": "public/images/icon-16.png",
-    "32": "public/images/icon-32.png",
-    "48": "public/images/icon-48.png",
-    "64": "public/images/icon-64.png",
-    "96": "public/images/icon-96.png",
-    "128": "public/images/icon-128.png"
+    "16": "images/icon-16.png",
+    "32": "images/icon-32.png",
+    "48": "images/icon-48.png",
+    "64": "images/icon-64.png",
+    "96": "images/icon-96.png",
+    "128": "images/icon-128.png"
   },
   action: { "default_title": "Click to open panel" },
   permissions: ["storage", "contextMenus", "clipboardWrite", "activeTab", "scripting", "sidePanel"],
+  host_permissions: ['<all_urls>'],
+  commands: {
+    injectPhoneNumber: {
+      suggested_key: {
+        default: 'Ctrl+Shift+Q'
+      },
+      description: 'Generate and fill a phone number'
+    }
+  },
   side_panel: {
     default_path: 'index.html'
   },
@@ -38,11 +47,4 @@ export default defineManifest(async (env) => ({
     "service_worker": "src/service-worker.ts",
     "type": "module"
   },
-  content_scripts: [
-    {
-      "matches": ["<all_urls>"],
-      "js": ["src/content.ts"]
-    }
-  ]
-
 }))
