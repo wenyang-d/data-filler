@@ -1,9 +1,234 @@
-# Vue 3 + TypeScript + Vite
+# Data Filler
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+一个用于**生成测试数据**并将其**填入当前网页输入框**的 Chrome 浏览器扩展。
 
-## Recommended Setup
+它主要面向日常联调、表单测试和后台录入测试场景，支持：
+- 随机手机号
+- 随机姓名
+- 随机身份证号（男 / 女）
+- 自定义数据集
+- 自动复制到剪贴板
 
-- [VS Code](https://code.visualstudio.com/) + [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (previously Volar) and disable Vetur
+当前实现基于 **Chrome Extension Manifest V3**、**Vue 3**、**TypeScript** 和 **Vite**。
 
-- Use [vue-tsc](https://github.com/vuejs/language-tools/tree/master/packages/tsc) for performing the same type checking from the command line, or for generating d.ts files for SFCs.
+## 项目作用
+
+这个项目的核心目标是：
+- 在测试页面上快速生成常用测试数据
+- 通过右键菜单或快捷键，将数据填入当前输入框
+- 在填充的同时，把同一份数据复制到剪贴板，方便继续粘贴到别的字段
+- 通过扩展侧边栏维护自定义数据集
+
+和“只生成随机字符串”的工具不同，这个扩展更偏向真实的表单测试流程：
+- 先定位当前输入框
+- 再触发扩展动作
+- 然后自动完成“复制 + 填充”两件事
+
+## 使用环境
+
+### 浏览器环境
+
+要求使用支持 **Manifest V3** 和 **Side Panel** 的 Chromium 内核浏览器，推荐：
+- Google Chrome
+- Microsoft Edge
+- Chromium
+
+推荐使用较新的稳定版浏览器。
+
+### 开发环境
+
+推荐本地环境：
+- Node.js 18+
+- npm 9+
+
+本项目当前使用的是 Vite 构建流程，常用脚本定义在 `package.json` 中。
+
+## 安装依赖
+
+如果你本地还没装依赖：
+
+```bash
+npm install
+```
+
+## 本地构建
+
+生成可加载到浏览器中的扩展产物：
+
+```bash
+npm run build
+```
+
+构建完成后，产物位于：
+
+```bash
+dist/
+```
+
+## 加载到浏览器
+
+以 Chrome 为例：
+
+1. 打开 `chrome://extensions`
+2. 开启右上角“开发者模式”
+3. 点击“加载已解压的扩展程序”
+4. 选择当前项目下的 `dist` 目录
+
+加载成功后，你会看到扩展 `Data Filler`。
+
+## 使用方法
+
+### 方式一：右键菜单填充
+
+1. 在网页中找到目标输入框
+2. 先**右键点击这个输入框**
+3. 在右键菜单中找到 `Data Filler`
+4. 选择需要的数据类型，例如：
+   - `q:phoneNumber`
+   - `w:idno(man)`
+   - `e:idno(woman)`
+   - `r:name`
+
+扩展会尝试：
+- 把生成的数据复制到剪贴板
+- 把数据填入刚才右键选中的输入框
+
+### 方式二：快捷键
+
+当前内置了手机号快捷键：
+
+```text
+Ctrl + Shift + Q
+```
+
+作用：
+- 生成一个随机手机号
+- 填入当前活动输入框
+- 同时复制到剪贴板
+
+如果焦点已经在输入框里，可以直接使用这个快捷键。
+
+## 自定义数据集
+
+点击扩展图标后，会打开扩展的 Side Panel 设置页。
+
+你可以在这里：
+- 配置是否自动复制到剪贴板
+- 配置最多 3 组自定义数据集
+- 为每组数据集设置名称和数据列表
+
+### 自定义数据格式
+
+每组数据都可以输入多项候选值，扩展会随机选一项。
+
+支持以下分隔方式：
+- 英文逗号 `,`
+- 中文逗号 `，`
+- 换行
+
+例如：
+
+```text
+张三
+李四
+王五
+```
+
+或者：
+
+```text
+上海,北京,杭州,深圳
+```
+
+保存后，这些数据会出现在右键菜单中。
+
+## 项目结构
+
+主要文件说明：
+
+- `manifest.config.ts`：扩展清单配置
+- `src/service-worker.ts`：扩展后台核心逻辑，负责菜单、快捷键、脚本注入和页面填充
+- `src/page/App.vue`：Side Panel 页面入口
+- `src/page/components/General.vue`：通用设置页，负责自动复制和自定义数据集配置
+- `src/common/gen-data.ts`：测试数据生成逻辑
+- `src/common/type.ts`：基础类型（如身份证性别）
+- `src/types.ts`：当前项目使用到的设置类型定义
+
+## 开发说明
+
+### 常用命令
+
+开发时常用：
+
+```bash
+npm run build
+```
+
+项目目前最稳妥的调试方式是：
+- 修改代码
+- 重新执行 `npm run build`
+- 回到扩展管理页点击“重新加载”
+
+### 为什么不用传统页面热更新调试
+
+这是浏览器扩展项目，不是普通单页应用。扩展包含：
+- service worker
+- side panel 页面
+- 浏览器权限和菜单
+- 页面脚本执行
+
+因此很多问题必须在“浏览器真实加载扩展”的条件下才能复现，尤其是：
+- 右键菜单行为
+- 剪贴板权限
+- 页面脚本注入
+- 输入框自动填充
+
+所以实际开发中，更推荐使用 `build -> reload extension -> test page` 这条链路。
+
+## 已知行为说明
+
+- 如果当前页面不是普通网页（例如某些浏览器内部页），扩展无法执行页面脚本
+- 如果目标不是 `input` 或 `textarea`，扩展不会强行写入，避免污染页面状态
+- 某些站点会限制剪贴板 API，这时扩展会尝试使用兼容性更高的回退复制方案
+
+## 故障排查
+
+### 1. 右键菜单点击后没有填入
+
+优先检查：
+- 是否先右键点击了目标输入框
+- 目标元素是否真的是 `input` 或 `textarea`
+- 扩展是否已重新加载为最新构建产物
+
+### 2. 没有复制到剪贴板
+
+检查：
+- 设置页中“自动复制到剪贴板”是否开启
+- 当前页面是否限制了复制行为
+- 浏览器是否给了扩展对应权限
+
+### 3. 修改代码后看不到效果
+
+请按以下顺序操作：
+
+```bash
+npm run build
+```
+
+然后：
+1. 打开 `chrome://extensions`
+2. 找到 `Data Filler`
+3. 点击“重新加载”
+4. 回到目标页面重新测试
+
+## 许可证
+
+本项目采用 `MIT` 许可证。
+
+这意味着你可以在保留原始版权声明和许可证文本的前提下，自由地：
+- 使用
+- 修改
+- 分发
+- 商用
+
+完整许可证文本见 `LICENSE`。
